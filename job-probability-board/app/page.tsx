@@ -133,7 +133,7 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-zinc-950 text-zinc-100 p-6">
       <div className="mx-auto max-w-5xl">
-        <h1 className="text-2xl font-bold">Job Probability Board (MVP)</h1>
+        <h1 className="text-2xl font-bold">Job Probability Board</h1>
         <p className="mt-1 text-sm text-zinc-400">
           Search jobs → select one → upload DOCX resume → match score + what to learn.
         </p>
@@ -215,6 +215,13 @@ export default function Page() {
                       setMatch(null);
                       setErr(null);
                     }}
+                    onDoubleClick={() => {
+                      if (j.url) {
+                        window.open(j.url, "_blank", "noopener,noreferrer");
+                      }
+                    }}
+                    title="Click to select • Double-click to open job posting"
+
                     className={[
                       "text-left rounded-2xl border p-4 transition",
                       selected
